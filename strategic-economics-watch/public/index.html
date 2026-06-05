@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Strategic Economics Watch</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live open-source monitor</p>
+          <h1>Strategic Economics Watch</h1>
+        </div>
+        <div class="statusline">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Loading signals</span>
+          <button id="refreshButton" class="icon-button" title="Refresh feed" aria-label="Refresh feed">↻</button>
+        </div>
+      </header>
+
+      <section class="control-strip" aria-label="Filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="sanctions, CFIUS, critical minerals">
+        </label>
+        <label>
+          <span>Domain</span>
+          <select id="clusterSelect">
+            <option value="all">All domains</option>
+          </select>
+        </label>
+        <label>
+          <span>Source type</span>
+          <select id="kindSelect">
+            <option value="all">All feeds</option>
+            <option value="news">News</option>
+            <option value="official">Official</option>
+            <option value="analysis">Analysis</option>
+          </select>
+        </label>
+        <label>
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="score">Signal strength</option>
+            <option value="date">Newest first</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="overview">
+        <div class="metric">
+          <span class="metric-label">Tracked items</span>
+          <strong id="itemCount">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Active domains</span>
+          <strong id="domainCount">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Top signal</span>
+          <strong id="topSignal">Loading</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Refreshed</span>
+          <strong id="updatedAt">-</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="left-panel">
+          <h2>Trend Radar</h2>
+          <canvas id="radarCanvas" width="560" height="430" aria-label="Signal map"></canvas>
+          <div id="trendList" class="trend-list"></div>
+        </aside>
+
+        <section class="feed-panel">
+          <div class="panel-heading">
+            <h2>Latest Intelligence</h2>
+            <span id="resultCount">0 results</span>
+          </div>
+          <div id="feedList" class="feed-list"></div>
+        </section>
+
+        <aside class="right-panel">
+          <h2>Sources</h2>
+          <div id="sourceList" class="source-list"></div>
+          <h2>Scrape Targets</h2>
+          <div id="feedSources" class="feed-sources"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
